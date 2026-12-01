@@ -1,23 +1,26 @@
 # T7 News Desk — Phase 3
 
-Fresh standalone Phase 3 build. Phase 1 and Phase 2 source files are intentionally not used.
+Standalone Phase 3 build; earlier phase source files are not required.
 
 ## Features
-- Responsive Bangladesh-first news homepage.
-- Featured stories, latest news, breaking ticker and category navigation.
+- Responsive Bangladesh-first homepage with featured stories, latest news and breaking ticker.
 - Category pages, article view and keyword search.
-- News Studio: create, edit and delete stories.
+- News Studio for creating, editing, deleting and importing/exporting stories.
+- Published feed loads from `data/news.json`; local browser edits are merged over published stories.
 - Bangla and English headline fields, category, publication date, summary, full story, image URL, source, reporter and breaking flag.
-- JSON import/export and browser-local storage.
 
-## Run
-Open index.html in a modern browser. No build step is required.
+## Preview
+Open `index.html` in a modern browser. If opened directly as a local file, the published JSON fetch may be blocked by the browser; local News Studio still works. GitHub Pages serves the feed correctly.
 
-## Publishing
-News Studio stores changes in this browser only. Export JSON from News Studio, replace data/news.json with that array, then commit and push to publish to all visitors. Shared multi-user publishing needs a backend and is not included yet.
+## Publish
+1. Open News Studio and export JSON.
+2. Replace `data/news.json` with the exported JSON array.
+3. Commit and push to `main`. GitHub Actions will run a JavaScript/JSON check and deploy the static site to GitHub Pages.
 
-## GitHub Pages
-Repository Settings → Pages → Deploy from a branch → main → /(root).
+News Studio currently stores edits in the current browser. It does not write to GitHub automatically. A shared editor/database requires a later backend phase.
 
-## Later phases
-Live TV/channel management, community features, server-side accounts, automated news ingestion and moderation are not included in Phase 3.
+## Enable GitHub Pages once
+Open repository Settings → Pages → Build and deployment → Source: **GitHub Actions**. The included workflow handles later deployments.
+
+## Not included yet
+Live TV/channel management, public user accounts, T7 Adda, moderation, server-side publishing and automated external news ingestion.
